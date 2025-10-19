@@ -166,7 +166,8 @@ class IamDataFrame(object):
             return self.data.__setitem__(key, value)
 
     def __len__(self):
-        return self.data.__len__()
+        """TODO: Implement this function"""
+        pass
 
     def _execute_run_control(self):
         for module_block in run_control()['exec']:
@@ -1385,9 +1386,8 @@ class IamDataFrame(object):
 
     def _to_file_format(self, iamc_index):
         """Return a dataframe suitable for writing to a file"""
-        df = self.timeseries(iamc_index=iamc_index).reset_index()
-        df = df.rename(columns={c: str(c).title() for c in df.columns})
-        return df
+        """TODO: Implement this function"""
+        pass
 
     def to_csv(self, path, iamc_index=False, **kwargs):
         """Write timeseries data of this object to a csv file

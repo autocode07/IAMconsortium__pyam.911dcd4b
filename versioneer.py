@@ -345,9 +345,8 @@ def get_config_from_root(root):
     VCS = parser.get("versioneer", "VCS")  # mandatory
 
     def get(parser, name):
-        if parser.has_option("versioneer", name):
-            return parser.get("versioneer", name)
-        return None
+        """TODO: Implement this function"""
+        pass
     cfg = VersioneerConfig()
     cfg.VCS = VCS
     cfg.style = get(parser, "style") or ""
