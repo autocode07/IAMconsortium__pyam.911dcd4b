@@ -226,7 +226,8 @@ class IamDataFrame(object):
 
     def models(self):
         """Get a list of models"""
-        return pd.Series(self.meta.index.levels[0])
+        """TODO: Implement this function"""
+        pass
 
     def scenarios(self):
         """Get a list of scenarios"""
