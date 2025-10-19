@@ -977,8 +977,7 @@ class IamDataFrame(object):
                              keys=(['variable', 'components']))
 
     def aggregate_region(self, variable, region='World', subregions=None,
-                         components=False, method='sum', weight=None,
-                         append=False):
+        components=False, method='sum', weight=None, append=False):
         """Aggregate a timeseries over a number of subregions
 
         This function allows to add variable sub-categories that are only
@@ -1007,9 +1006,8 @@ class IamDataFrame(object):
             append the aggregate timeseries to `self` and return None,
             else return aggregate timeseries as new :class:`IamDataFrame`
         """
-        _df = _aggregate_region(self, variable, region=region,
-                                subregions=subregions, components=components,
-                                method=method, weight=weight)
+        _df = _aggregate_region(self, variable, region, subregions,
+                                components, method, weight)
 
         # return None if there is nothing to aggregate
         if _df is None:
@@ -1017,9 +1015,9 @@ class IamDataFrame(object):
 
         # else, append to `self` or return as `IamDataFrame`
         if append is True:
-            self.append(_df, region=region, inplace=True)
+            self.append(_df, inplace=True)
         else:
-            return IamDataFrame(_df, region=region)
+            return IamDataFrame(_df)
 
     def check_aggregate_region(self, variable, region='World', subregions=None,
                                components=False, method='sum', weight=None,
