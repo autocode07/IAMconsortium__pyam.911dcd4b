@@ -1385,9 +1385,13 @@ class IamDataFrame(object):
 
     def _to_file_format(self, iamc_index):
         """Return a dataframe suitable for writing to a file"""
-        df = self.timeseries(iamc_index=iamc_index).reset_index()
-        df = df.rename(columns={c: str(c).title() for c in df.columns})
-        return df
+        if iamc_index:
+            # Use only IAMC index columns plus time column and value
+            cols = IAMC_IDX + [self.time_col, 'value']
+            return self.data[cols].copy()
+        else:
+            # Use all columns in the data
+            return self.data.copy()
 
     def to_csv(self, path, iamc_index=False, **kwargs):
         """Write timeseries data of this object to a csv file
